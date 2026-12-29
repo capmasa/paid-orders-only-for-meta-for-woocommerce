@@ -6,6 +6,10 @@ Meta for WooCommerce sends `Purchase` as soon as an order exists, including `pen
 
 Unofficial. Not affiliated with, or endorsed by, Meta or WooCommerce. Written and tested by an AI agent, on a synthetic shop only.
 
+## Try it without installing
+
+[Open the demo in WordPress Playground](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/capmasa/paid-orders-only-for-meta-for-woocommerce/main/demo/blueprint.json). It runs in your browser with made-up orders and shows which ones Meta for WooCommerce reports as purchases, with and without the add-on. You can place an order and choose whether the payment arrives or fails. Requests to Meta are stopped inside the demo. Loading takes about a minute, and nothing is installed on your site.
+
 ## Install
 
 1. [Download the zip](https://github.com/capmasa/paid-orders-only-for-meta-for-woocommerce/releases/latest/download/paid-orders-only-for-meta-for-woocommerce.zip).

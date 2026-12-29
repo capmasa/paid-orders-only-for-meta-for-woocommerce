@@ -1,0 +1,65 @@
+{
+	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
+	"meta": {
+		"title": "Paid Orders Only for Meta for WooCommerce",
+		"author": "capmasa",
+		"description": "See which orders Meta for WooCommerce reports as purchases, with and without the add-on. Requests to Meta are stopped inside the demo."
+	},
+	"landingPage": "/?pom_demo=1",
+	"preferredVersions": {
+		"php": "8.3",
+		"wp": "latest"
+	},
+	"steps": [
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/mu-plugins/pom-demo.php",
+			"data": {
+				"resource": "url",
+				"url": "https://raw.githubusercontent.com/capmasa/paid-orders-only-for-meta-for-woocommerce/main/demo/demo.php"
+			}
+		},
+		{
+			"step": "installPlugin",
+			"pluginData": {
+				"resource": "wordpress.org/plugins",
+				"slug": "woocommerce"
+			},
+			"options": {
+				"activate": true
+			}
+		},
+		{
+			"step": "installPlugin",
+			"pluginData": {
+				"resource": "wordpress.org/plugins",
+				"slug": "facebook-for-woocommerce"
+			},
+			"options": {
+				"activate": true
+			}
+		},
+		{
+			"step": "runPHP",
+			"code": "<?php\n// Demo only: a pixel ID that does not exist, and one product.\nrequire '/wordpress/wp-load.php';\nforeach ( array( 'woocommerce_currency' => 'USD', 'woocommerce_coming_soon' => 'no', 'wc_facebook_pixel_id' => '1234567890', 'wc_facebook_access_token' => 'DEMO' ) as $name => $value ) {\n\tupdate_option( $name, $value );\n}\n$config             = (array) get_option( 'facebook_config', array() );\n$config['pixel_id'] = '1234567890';\nupdate_option( 'facebook_config', $config );\n$product = new WC_Product_Simple();\n$product->set_name( 'Demo product' );\n$product->set_regular_price( '25' );\n$product->set_virtual( true );\n$product->save();\nupdate_option( 'pom_demo_product', $product->get_id() );\n"
+		},
+		{
+			"step": "runPHP",
+			"code": "<?php\nrequire '/wordpress/wp-load.php';\npom_demo_seed( 'before' );\n"
+		},
+		{
+			"step": "installPlugin",
+			"pluginData": {
+				"resource": "url",
+				"url": "https://github.com/capmasa/paid-orders-only-for-meta-for-woocommerce/releases/latest/download/paid-orders-only-for-meta-for-woocommerce.zip"
+			},
+			"options": {
+				"activate": true
+			}
+		},
+		{
+			"step": "runPHP",
+			"code": "<?php\nrequire '/wordpress/wp-load.php';\npom_demo_seed( 'after' );\n"
+		}
+	]
+}
