@@ -44,6 +44,18 @@ Two more checks, 5 orders each: a customer who declined tracking, whose order so
 
 The main rows gave the same result with 3.7.9 and with the older order storage, HPOS switched off. An earlier build was also run on PHP 7.4 for 20 orders, with order emails switched off because the test environment crashed while building emails on that PHP version. The 5 `pending` ones were not sent, and the 15 paid ones were sent once each.
 
+### With the Razorpay plugin
+
+Razorpay for WooCommerce 4.8.9, a 299 INR download, 5 orders per row. The plugin's own code ran, but requests to Razorpay were blocked: the Razorpay order ID was filled in by hand and the return from the payment page was signed with a test key.
+
+| Customer | Server purchases: before | with add-on |
+|---|---|---|
+| leaves at the payment page | 5 of 5 | **0 of 5** |
+| cancels the payment | 5 of 5 | **0 of 5** |
+| pays and returns | 5 of 5, before paying | **5 of 5**, after paying |
+
+Not tested with Razorpay: a live or test account, its webhook, Magic Checkout and the block checkout.
+
 ## What it does not fix
 
 - **Purchases already sent stay in Meta.** Orders reported before you installed this are not corrected.
@@ -53,7 +65,7 @@ The main rows gave the same result with 3.7.9 and with the older order storage, 
 - A bank transfer is reported on the day you mark it paid, not the day it was ordered.
 - Only the statuses `processing`, `completed`, `on-hold` and `pending` can be reported. Meta for WooCommerce ignores custom statuses.
 - It only affects events sent by Meta for WooCommerce, not those from another pixel plugin or a tag manager.
-- Not tested: real payment providers, WooCommerce Subscriptions, WCPOS, caching plugins, consent plugins, and what Meta receives. Renewal and point-of-sale orders were only imitated.
+- Not tested: live accounts of payment providers, WooCommerce Subscriptions, WCPOS, caching plugins, consent plugins, and what Meta receives. Renewal and point-of-sale orders were only imitated.
 
 ## Details
 
