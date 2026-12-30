@@ -82,6 +82,8 @@ add_action(
 		if ( ! isset( $_GET['pom_demo'] ) ) {
 			return;
 		}
+		// Playground logs visitors in as admin, and Meta for WooCommerce never reports orders placed by staff.
+		wp_set_current_user( 0 );
 		$do = sanitize_key( $_POST['do'] ?? '' );
 		if ( $do ) {
 			$order = wc_get_order( absint( $_POST['order'] ?? 0 ) );
