@@ -86,6 +86,10 @@ add_filter( 'poomw_paid_statuses', function ( $statuses ) {
 } );
 ```
 
+## Retests for later versions
+
+The table above covers the versions named there and no others. We do not run scheduled retests today. If you look after several shops and would want them, [this page shows what a monthly check would cover and its proposed price](https://tsukaeru-check.vercel.app/metaretest?utm_source=meta_readme). It is not on sale.
+
 ## Remove it when it is no longer needed
 
 The problem is tracked in [#4036](https://github.com/meta/facebook-for-woocommerce/issues/4036). Once Meta for WooCommerce fixes it, delete this add-on.
